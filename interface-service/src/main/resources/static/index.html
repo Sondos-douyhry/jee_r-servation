@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - DeliveryPro Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary: #475569;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #0ea5e9;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --sidebar-width: 280px;
+            --border-radius: 10px;
+            --border-radius-lg: 16px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            min-height: 100vh;
+            line-height: 1.6;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--dark) 0%, var(--gray-900) 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 100;
+            transition: var(--transition);
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-header {
+            padding: 1.75rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.375rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .nav {
+            flex: 1;
+            padding: 1.5rem 0;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 0.875rem 1.5rem;
+            margin: 0 0.75rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            transform: translateX(2px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.15) 0%, rgba(37, 99, 235, 0.05) 100%);
+            color: white;
+            font-weight: 600;
+            box-shadow: inset 4px 0 0 var(--primary);
+        }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary);
+            border-radius: 0 2px 2px 0;
+        }
+
+        .nav-icon {
+            font-size: 1.125rem;
+            width: 24px;
+            text-align: center;
+            opacity: 0.85;
+        }
+
+        .nav-item.active .nav-icon {
+            opacity: 1;
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.8125rem;
+            opacity: 0.6;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .page-title {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .page-title-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .page-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            background: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            font-weight: 500;
+            border: 1px solid var(--gray-200);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9375rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            border: 1px solid var(--gray-200);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            padding: 1.75rem 2rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, var(--gray-50) 0%, white 100%);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-title-icon {
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9375rem;
+            letter-spacing: 0.01em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            border: 1px solid var(--gray-300);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-200);
+            border-color: var(--gray-400);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #34d399 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #f87171 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-sm {
+            padding: 0.625rem 1.25rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border-radius: 10px;
+            justify-content: center;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: var(--border-radius);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 800px;
+        }
+
+        thead {
+            background: linear-gradient(90deg, var(--gray-50) 0%, var(--gray-100) 100%);
+        }
+
+        th {
+            padding: 1.125rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--gray-200);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 1.125rem 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            font-weight: 400;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: var(--transition);
+        }
+
+        tbody tr:hover {
+            background: var(--gray-50);
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.875rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .status-dot.success {
+            background: var(--success);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+
+        .status-dot.warning {
+            background: var(--warning);
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
+        }
+
+        .status-dot.danger {
+            background: var(--danger);
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInModal 0.25s ease;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 550px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--gray-200);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            letter-spacing: -0.01em;
+        }
+
+        .modal-close {
+            background: var(--gray-100);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: var(--gray-600);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--gray-200);
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--gray-700);
+            font-size: 0.9375rem;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.875rem 1.25rem;
+            border: 2px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            font-size: 0.9375rem;
+            transition: var(--transition);
+            background: white;
+            color: var(--gray-800);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 320px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.875rem 1.25rem 0.875rem 3rem;
+            border: 2px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            font-size: 0.9375rem;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.125rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-500);
+            pointer-events: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            color: var(--gray-500);
+            font-size: 0.9375rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--gray-200);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            color: white;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, var(--success) 0%, #34d399 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, var(--danger) 0%, #f87171 100%);
+        }
+
+        .notification.warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #fbbf24 100%);
+        }
+
+        .notification.info {
+            background: linear-gradient(135deg, var(--info) 0%, #38bdf8 100%);
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.125rem;
+            cursor: pointer;
+            margin-left: auto;
+            opacity: 0.8;
+            transition: var(--transition);
+            padding: 0.25rem;
+            border-radius: 4px;
+        }
+
+        .notification-close:hover {
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: var(--gray-100);
+            border: 1px solid var(--gray-300);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            font-size: 1.25rem;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: var(--transition);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-toggle:hover {
+            background: var(--gray-200);
+            border-color: var(--gray-400);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .card-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1.25rem;
+            }
+
+            .card-actions {
+                width: 100%;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1.25rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .modal-content {
+                padding: 1.75rem;
+                width: 95%;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 1rem; }
+        .mb-4 { margin-bottom: 1.5rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 1rem; }
+        .mt-4 { margin-top: 1.5rem; }
+        .w-100 { width: 100%; }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-title">DeliveryPro</div>
+                    <div class="logo-subtitle">ADMIN MANAGEMENT</div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-item active" onclick="showPage('restaurants')">
+                <span class="nav-icon"><i class="fas fa-store-alt"></i></span>
+                <span>Restaurants</span>
+            </div>
+            <div class="nav-item" onclick="showPage('plats')">
+                <span class="nav-icon"><i class="fas fa-utensils"></i></span>
+                <span>Menu Items</span>
+            </div>
+            <div class="nav-item" onclick="showPage('commandes')">
+                <span class="nav-icon"><i class="fas fa-clipboard-list"></i></span>
+                <span>Orders</span>
+            </div>
+            <div class="nav-item" onclick="showPage('livreurs')">
+                <span class="nav-icon"><i class="fas fa-bicycle"></i></span>
+                <span>Delivery Agents</span>
+            </div>
+        </nav>
+
+
+    </aside>
+
+    <main class="main-content">
+        <div class="top-bar">
+            <div>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">
+                    <div class="page-title-icon">
+                        <i class="fas fa-store-alt"></i>
+                    </div>
+                    <span>Restaurants Management</span>
+                </h1>
+            </div>
+
+            <div class="page-actions">
+                <div class="user-info">
+                    <div class="user-avatar">AD</div>
+                    <div>
+                        <div>Administrator</div>
+                        <div style="font-size: 0.8125rem; color: var(--gray-500);">System Admin</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pageRestaurants" class="page-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-store-alt card-title-icon"></i>
+                        Restaurants Directory
+                    </h2>
+                    <div class="card-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="searchRestaurants" placeholder="Search restaurants..." onkeyup="filterTable('restaurantsTable', this.value)">
+                        </div>
+                        <button class="btn btn-primary" onclick="openRestaurantModal()">
+                            <i class="fas fa-plus-circle"></i>
+                            Add Restaurant
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div id="errorRestaurants" class="mb-3"></div>
+
+                    <div class="table-responsive">
+                        <table id="restaurantsTable">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Address</th>
+                                <th>Phone</th>
+                                <th>Hours</th>
+                                <th>Status</th>
+                                <th class="text-right">Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody id="restaurantsBody">
+                            <tr>
+                                <td colspan="7" class="loading">
+                                    <div class="loading-spinner"></div>
+                                    <div>Loading restaurants data...</div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pagePlats" class="page-content hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-utensils card-title-icon"></i>
+                        Menu Items Management
+                    </h2>
+                    <div class="card-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="searchPlats" placeholder="Search menu items..." onkeyup="filterTable('platsTable', this.value)">
+                        </div>
+                        <button class="btn btn-primary" onclick="openPlatModal()">
+                            <i class="fas fa-plus-circle"></i>
+                            Add Item
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div id="errorPlats" class="mb-3"></div>
+
+                    <div class="table-responsive">
+                        <table id="platsTable">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Price</th>
+                                <th>Category</th>
+                                <th>Availability</th>
+                                <th class="text-right">Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody id="platsBody">
+                            <tr>
+                                <td colspan="7" class="loading">
+                                    <div class="loading-spinner"></div>
+                                    <div>Loading menu items...</div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pageCommandes" class="page-content hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-clipboard-list card-title-icon"></i>
+                        Orders Management
+                    </h2>
+                    <div class="card-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="searchCommandes" placeholder="Search orders..." onkeyup="filterTable('commandesTable', this.value)">
+                        </div>
+                        <select class="form-select" style="width: 200px;" onchange="filterCommandesByStatus(this.value)">
+                            <option value="">All Status</option>
+                            <option value="EN_ATTENTE">Pending</option>
+                            <option value="EN_PREPARATION">Preparing</option>
+                            <option value="EN_LIVRAISON">In Delivery</option>
+                            <option value="LIVREE">Delivered</option>
+                            <option value="ANNULEE">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div id="errorCommandes" class="mb-3"></div>
+
+                    <div class="table-responsive">
+                        <table id="commandesTable">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Restaurant</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th class="text-right">Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody id="commandesBody">
+                            <tr>
+                                <td colspan="7" class="loading">
+                                    <div class="loading-spinner"></div>
+                                    <div>Loading orders data...</div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pageLivreurs" class="page-content hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-bicycle card-title-icon"></i>
+                        Delivery Agents
+                    </h2>
+                    <div class="card-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="searchLivreurs" placeholder="Search delivery agents..." onkeyup="filterTable('livreursTable', this.value)">
+                        </div>
+                        <button class="btn btn-primary" onclick="openLivreurModal()">
+                            <i class="fas fa-plus-circle"></i>
+                            Add Agent
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div id="errorLivreurs" class="mb-3"></div>
+
+                    <div class="table-responsive">
+                        <table id="livreursTable">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Location</th>
+                                <th class="text-right">Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody id="livreursBody">
+                            <tr>
+                                <td colspan="6" class="loading">
+                                    <div class="loading-spinner"></div>
+                                    <div>Loading delivery agents...</div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="modalRestaurant" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title" id="restaurantModalTitle">Add Restaurant</h3>
+            <button class="modal-close" onclick="closeModal('modalRestaurant')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <form id="formRestaurant" onsubmit="saveRestaurant(event)">
+            <input type="hidden" id="restaurantId">
+            <div class="form-group">
+                <label class="form-label">Restaurant Name *</label>
+                <input type="text" id="restaurantNom" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Address *</label>
+                <input type="text" id="restaurantAdresse" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phone Number *</label>
+                <input type="tel" id="restaurantTelephone" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Operating Hours *</label>
+                <input type="text" id="restaurantHoraires" class="form-input" required placeholder="Example: 9:00 AM - 10:00 PM">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Status *</label>
+                <select id="restaurantStatut" class="form-select" required>
+                    <option value="OUVERT">OPEN</option>
+                    <option value="FERME">CLOSED</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modalRestaurant')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Restaurant</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="modalPlat" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title" id="platModalTitle">Add Menu Item</h3>
+            <button class="modal-close" onclick="closeModal('modalPlat')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <form id="formPlat" onsubmit="savePlat(event)">
+            <input type="hidden" id="platId">
+            <div class="form-group">
+                <label class="form-label">Restaurant *</label>
+                <select id="platRestaurantId" class="form-select" required></select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Item Name *</label>
+                <input type="text" id="platNom" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Description *</label>
+                <textarea id="platDescription" class="form-textarea" required></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Price (DH) *</label>
+                <input type="number" step="0.01" id="platPrix" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Category *</label>
+                <select id="platCategorie" class="form-select" required>
+                    <option value="ENTREE">Appetizer</option>
+                    <option value="PLAT">Main Course</option>
+                    <option value="DESSERT">Dessert</option>
+                    <option value="BOISSON">Beverage</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">
+                    <input type="checkbox" id="platDisponible" checked> Available
+                </label>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modalPlat')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Item</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="modalLivreur" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title" id="livreurModalTitle">Add Delivery Agent</h3>
+            <button class="modal-close" onclick="closeModal('modalLivreur')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <form id="formLivreur" onsubmit="saveLivreur(event)">
+            <input type="hidden" id="livreurId">
+            <div class="form-group">
+                <label class="form-label">Full Name *</label>
+                <input type="text" id="livreurNom" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phone Number *</label>
+                <input type="tel" id="livreurTelephone" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Status *</label>
+                <select id="livreurStatut" class="form-select" required>
+                    <option value="DISPONIBLE">AVAILABLE</option>
+                    <option value="OCCUPE">BUSY</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Current Location</label>
+                <input type="text" id="livreurPosition" class="form-input" placeholder="Example: Downtown Area">
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modalLivreur')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Agent</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="notificationContainer"></div>
+
+<script>
+    const API_BASE = 'http://localhost:8083/api';
+
+    function showPage(page) {
+        document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+        event.target.closest('.nav-item').classList.add('active');
+
+        document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+
+        document.getElementById(`page${page.charAt(0).toUpperCase() + page.slice(1)}`).classList.remove('hidden');
+
+        const pageTitles = {
+            'restaurants': 'Restaurants Management',
+            'plats': 'Menu Items Management',
+            'commandes': 'Orders Management',
+            'livreurs': 'Delivery Agents'
+        };
+
+        const pageIcons = {
+            'restaurants': 'store-alt',
+            'plats': 'utensils',
+            'commandes': 'clipboard-list',
+            'livreurs': 'bicycle'
+        };
+
+        const titleElement = document.getElementById('pageTitle');
+        titleElement.innerHTML = `
+            <div class="page-title-icon">
+                <i class="fas fa-${pageIcons[page]}"></i>
+            </div>
+            <span>${pageTitles[page]}</span>
+        `;
+
+        if (page === 'restaurants') {
+            loadRestaurants();
+        } else if (page === 'plats') {
+            loadPlats();
+        } else if (page === 'commandes') {
+            loadCommandes();
+        } else if (page === 'livreurs') {
+            loadLivreurs();
+        }
+
+        if (window.innerWidth <= 1024) {
+            document.getElementById('sidebar').classList.remove('active');
+        }
+    }
+
+    document.getElementById('menuToggle').addEventListener('click', function() {
+        document.getElementById('sidebar').classList.toggle('active');
+    });
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('active');
+    }
+
+    function showNotification(message, type = 'success') {
+        const container = document.getElementById('notificationContainer');
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+            <span>${message}</span>
+            <button class="notification-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+
+        container.appendChild(notification);
+
+        setTimeout(() => {
+            if (notification.parentElement) {
+                notification.remove();
+            }
+        }, 5000);
+    }
+
+    function filterTable(tableId, searchText) {
+        const table = document.getElementById(tableId);
+        const rows = table.getElementsByTagName('tr');
+
+        for (let i = 1; i < rows.length; i++) {
+            const row = rows[i];
+            const text = row.textContent || row.innerText;
+            row.style.display = text.toLowerCase().indexOf(searchText.toLowerCase()) > -1 ? '' : 'none';
+        }
+    }
+
+    async function loadRestaurants() {
+        try {
+            const res = await fetch(`${API_BASE}/restaurants`);
+            const data = await res.json();
+
+            const tbody = document.getElementById('restaurantsBody');
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="padding: 3rem;">No restaurants found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.map(r => `
+                <tr>
+                    <td><strong>#${r.id}</strong></td>
+                    <td>
+                        <div style="font-weight: 600; color: var(--gray-900);">${r.nom}</div>
+                        <div style="font-size: 0.8125rem; color: var(--gray-500);">ID: ${r.id}</div>
+                    </td>
+                    <td>${r.adresse}</td>
+                    <td>${r.telephone}</td>
+                    <td>${r.horaires}</td>
+                    <td>
+                        <div class="status-indicator">
+                            <span class="status-dot ${r.statut === 'OUVERT' ? 'success' : 'danger'}"></span>
+                            <span class="badge ${r.statut === 'OUVERT' ? 'badge-success' : 'badge-danger'}">${r.statut}</span>
+                        </div>
+                    </td>
+                    <td class="text-right">
+                        <div class="actions">
+                            <button class="btn btn-secondary btn-sm" onclick='editRestaurant(${JSON.stringify(r)})'>
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteRestaurant(${r.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        } catch (e) {
+            document.getElementById('errorRestaurants').innerHTML = `
+                <div class="notification error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Error loading restaurants: ${e.message}</span>
+                </div>
+            `;
+        }
+    }
+
+    function openRestaurantModal() {
+        document.getElementById('restaurantModalTitle').textContent = 'Add Restaurant';
+        document.getElementById('formRestaurant').reset();
+        document.getElementById('restaurantId').value = '';
+        document.getElementById('modalRestaurant').classList.add('active');
+    }
+
+    function editRestaurant(restaurant) {
+        document.getElementById('restaurantModalTitle').textContent = 'Edit Restaurant';
+        document.getElementById('restaurantId').value = restaurant.id;
+        document.getElementById('restaurantNom').value = restaurant.nom;
+        document.getElementById('restaurantAdresse').value = restaurant.adresse;
+        document.getElementById('restaurantTelephone').value = restaurant.telephone;
+        document.getElementById('restaurantHoraires').value = restaurant.horaires;
+        document.getElementById('restaurantStatut').value = restaurant.statut;
+        document.getElementById('modalRestaurant').classList.add('active');
+    }
+
+    async function saveRestaurant(e) {
+        e.preventDefault();
+        const id = document.getElementById('restaurantId').value;
+        const data = {
+            nom: document.getElementById('restaurantNom').value,
+            adresse: document.getElementById('restaurantAdresse').value,
+            telephone: document.getElementById('restaurantTelephone').value,
+            horaires: document.getElementById('restaurantHoraires').value,
+            statut: document.getElementById('restaurantStatut').value
+        };
+
+        try {
+            const url = id ? `${API_BASE}/restaurants/${id}` : `${API_BASE}/restaurants`;
+            const method = id ? 'PUT' : 'POST';
+
+            const response = await fetch(url, {
+                method,
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            if (!response.ok) {
+                throw new Error('Server error');
+            }
+
+            closeModal('modalRestaurant');
+            loadRestaurants();
+            showNotification(id ? 'Restaurant updated successfully!' : 'Restaurant created successfully!', 'success');
+        } catch (e) {
+            showNotification('Error: ' + e.message, 'error');
+        }
+    }
+
+    async function deleteRestaurant(id) {
+        if (!confirm('⚠️ Are you sure you want to delete this restaurant? This action cannot be undone.')) return;
+        try {
+            await fetch(`${API_BASE}/restaurants/${id}`, {method: 'DELETE'});
+            loadRestaurants();
+            showNotification('Restaurant deleted successfully!', 'success');
+        } catch (e) {
+            showNotification('Error: ' + e.message, 'error');
+        }
+    }
+
+    async function loadPlats() {
+        try {
+            const res = await fetch(`${API_BASE}/plats`);
+            const data = await res.json();
+
+            const tbody = document.getElementById('platsBody');
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="padding: 3rem;">No menu items found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.map(p => `
+                <tr>
+                    <td><strong>#${p.id}</strong></td>
+                    <td>
+                        <div style="font-weight: 600; color: var(--gray-900);">${p.nom}</div>
+                        <div style="font-size: 0.8125rem; color: var(--gray-500);">ID: ${p.id}</div>
+                    </td>
+                    <td>${p.description.substring(0, 50)}${p.description.length > 50 ? '...' : ''}</td>
+                    <td><strong>${p.prix} DH</strong></td>
+                    <td><span class="badge badge-info">${p.categorie}</span></td>
+                    <td>
+                        <div class="status-indicator">
+                            <span class="status-dot ${p.disponible ? 'success' : 'danger'}"></span>
+                            <span class="badge ${p.disponible ? 'badge-success' : 'badge-danger'}">
+                                ${p.disponible ? 'Available' : 'Unavailable'}
+                            </span>
+                        </div>
+                    </td>
+                    <td class="text-right">
+                        <div class="actions">
+                            <button class="btn btn-secondary btn-sm" onclick='editPlat(${JSON.stringify(p)})'>
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deletePlat(${p.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        } catch (e) {
+            document.getElementById('errorPlats').innerHTML = `
+                <div class="notification error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Error loading menu items: ${e.message}</span>
+                </div>
+            `;
+        }
+    }
+
+    async function openPlatModal() {
+        document.getElementById('platModalTitle').textContent = 'Add Menu Item';
+        document.getElementById('formPlat').reset();
+        document.getElementById('platId').value = '';
+
+        try {
+            const res = await fetch(`${API_BASE}/restaurants`);
+            const restaurants = await res.json();
+            document.getElementById('platRestaurantId').innerHTML = restaurants.map(r =>
+                `<option value="${r.id}">${r.nom}</option>`
+            ).join('');
+
+            document.getElementById('modalPlat').classList.add('active');
+        } catch (e) {
+            showNotification('Error loading restaurants: ' + e.message, 'error');
+        }
+    }
+
+    function editPlat(plat) {
+        document.getElementById('platModalTitle').textContent = 'Edit Menu Item';
+        document.getElementById('platId').value = plat.id;
+        document.getElementById('platNom').value = plat.nom;
+        document.getElementById('platDescription').value = plat.description;
+        document.getElementById('platPrix').value = plat.prix;
+        document.getElementById('platCategorie').value = plat.categorie;
+        document.getElementById('platDisponible').checked = plat.disponible;
+        document.getElementById('modalPlat').classList.add('active');
+    }
+
+    async function savePlat(e) {
+        e.preventDefault();
+        const id = document.getElementById('platId').value;
+        const restaurantId = document.getElementById('platRestaurantId').value;
+        const data = {
+            nom: document.getElementById('platNom').value,
+            description: document.getElementById('platDescription').value,
+            prix: parseFloat(document.getElementById('platPrix').value),
+            categorie: document.getElementById('platCategorie').value,
+            disponible: document.getElementById('platDisponible').checked
+        };
+
+        try {
+            const url = id ? `${API_BASE}/plats/${id}` : `${API_BASE}/plats/restaurant/${restaurantId}`;
+            const method = id ? 'PUT' : 'POST';
+
+            const response = await fetch(url, {
+                method,
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            if (!response.ok) {
+                throw new Error('Server error');
+            }
+
+            closeModal('modalPlat');
+            loadPlats();
+            showNotification(id ? 'Menu item updated successfully!' : 'Menu item created successfully!', 'success');
+        } catch (e) {
+            showNotification('Error: ' + e.message, 'error');
+        }
+    }
+
+    async function deletePlat(id) {
+        if (!confirm('⚠️ Delete this menu item? This action cannot be undone.')) return;
+        try {
+            await fetch(`${API_BASE}/plats/${id}`, {method: 'DELETE'});
+            loadPlats();
+            showNotification('Menu item deleted successfully!', 'success');
+        } catch (e) {
+            showNotification('Error: ' + e.message, 'error');
+        }
+    }
+
+    async function loadCommandes() {
+        try {
+            const res = await fetch(`${API_BASE}/commandes`);
+            const data = await res.json();
+
+            const tbody = document.getElementById('commandesBody');
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="padding: 3rem;">No orders found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.map(c => `
+                <tr>
+                    <td><strong>#${c.id}</strong></td>
+                    <td>
+                        <div style="font-weight: 600; color: var(--gray-900);">${c.clientNom}</div>
+                        <div style="font-size: 0.8125rem; color: var(--gray-500);">Order #${c.id}</div>
+                    </td>
+                    <td>Restaurant #${c.restaurantId}</td>
+                    <td><strong>${c.montantTotal} DH</strong></td>
+                    <td>
+                        <span class="badge ${getStatusBadgeClass(c.statut)}">${c.statut}</span>
+                    </td>
+                    <td>${new Date(c.dateCommande).toLocaleDateString('fr-FR')}</td>
+                    <td class="text-right">
+                        <select onchange="updateStatut(${c.id}, this.value)" class="form-select" style="padding:0.5rem; font-size:0.875rem; width: 180px;">
+                            <option value="">Change status</option>
+                            <option value="EN_PREPARATION">PREPARING</option>
+                            <option value="EN_LIVRAISON">IN DELIVERY</option>
+                            <option value="LIVREE">DELIVERED</option>
+                            <option value="ANNULEE">CANCELLED</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+        } catch (e) {
+            document.getElementById('errorCommandes').innerHTML = `
+                <div class="notification error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Error loading orders: ${e.message}</span>
+                </div>
+            `;
+        }
+    }
+
+    function getStatusBadgeClass(status) {
+        const statusClasses = {
+            'EN_ATTENTE': 'badge-warning',
+            'EN_PREPARATION': 'badge-info',
+            'EN_LIVRAISON': 'badge-info',
+            'LIVREE': 'badge-success',
+            'ANNULEE': 'badge-danger'
+        };
+        return statusClasses[status] || 'badge-info';
+    }
+
+    function filterCommandesByStatus(status) {
+        const table = document.getElementById('commandesTable');
+        const rows = table.getElementsByTagName('tr');
+
+        for (let i = 1; i < rows.length; i++) {
+            const row = rows[i];
+            const statusCell = row.cells[4];
+            if (statusCell) {
+                const rowStatus = statusCell.textContent.trim();
+                row.style.display = !status || rowStatus === status ? '' : 'none';
+            }
+        }
+    }
+
+    async function updateStatut(id, statut) {
+        if (!statut) return;
+        try {
+            await fetch(`${API_BASE}/commandes/${id}/statut?statut=${statut}`, {method: 'PUT'});
+            loadCommandes();
+            showNotification('Order status updated successfully!', 'success');
+        } catch (e) {
+            showNotification('Error: ' + e.message, 'error');
+        }
+    }
+
+    async function loadLivreurs() {
+        try {
+            const res = await fetch(`${API_BASE}/livreurs`);
+            const data = await res.json();
+
+            const tbody = document.getElementById('livreursBody');
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center" style="padding: 3rem;">No delivery agents found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.map(l => `
+                <tr>
+                    <td><strong>#${l.id}</strong></td>
+                    <td>
+                        <div style="font-weight: 600; color: var(--gray-900);">${l.nom}</div>
+                        <div style="font-size: 0.8125rem; color: var(--gray-500);">ID: ${l.id}</div>
+                    </td>
+                    <td>${l.telephone}</td>
+                    <td>
+                        <div class="status-indicator">
+                            <span class="status-dot ${l.statut === 'DISPONIBLE' ? 'success' : 'warning'}"></span>
+                            <span class="badge ${l.statut === 'DISPONIBLE' ? 'badge-success' : 'badge-warning'}">${l.statut}</span>
+                        </div>
+                    </td>
+                    <td>${l.position || '-'}</td>
+                    <td class="text-right">
+                        <div class="actions">
+                            <button class="btn btn-secondary btn-sm" onclick='editLivreur(${JSON.stringify(l)})'>
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteLivreur(${l.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        } catch (e) {
+            document.getElementById('errorLivreurs').innerHTML = `
+                <div class="notification error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Error loading delivery agents: ${e.message}</span>
+                </div>
+            `;
+        }
+    }
+
+    function openLivreurModal() {
+        document.getElementById('livreurModalTitle').textContent = 'Add Delivery Agent';
+        document.getElementById('formLivreur').reset();
+        document.getElementById('livreurId').value = '';
+        document.getElementById('modalLivreur').classList.add('active');
+    }
+
+    function editLivreur(livreur) {
+        document.getElementById('livreurModalTitle').textContent = 'Edit Delivery Agent';
+        document.getElementById('livreurId').value = livreur.id;
+        document.getElementById('livreurNom').value = livreur.nom;
+        document.getElementById('livreurTelephone').value = livreur.telephone;
+        document.getElementById('livreurStatut').value = livreur.statut;
+        document.getElementById('livreurPosition').value = livreur.position || '';
+        document.getElementById('modalLivreur').classList.add('active');
+    }
+
+    async function saveLivreur(e) {
+        e.preventDefault();
+        const id = document.getElementById('livreurId').value;
+        const data = {
+            nom: document.getElementById('livreurNom').value,
+            telephone: document.getElementById('livreurTelephone').value,
+            statut: document.getElementById('livreurStatut').value,
+            position: document.getElementById('livreurPosition').value
+        };
+
+        try {
+            const url = id ? `${API_BASE}/livreurs/${id}` : `${API_BASE}/livreurs`;
+            const method = id ? 'PUT' : 'POST';
+
+            const response = await fetch(url, {
+                method,
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            if (!response.ok) {
+                throw new Error('Server error');
+            }
+
+            closeModal('modalLivreur');
+            loadLivreurs();
+            showNotification(id ? 'Delivery agent updated successfully!' : 'Delivery agent created successfully!', 'success');
+        } catch (e) {
+            showNotification('Error: ' + e.message, 'error');
+        }
+    }
+
+    async function deleteLivreur(id) {
+        if (!confirm('⚠️ Delete this delivery agent? This action cannot be undone.')) return;
+        try {
+            await fetch(`${API_BASE}/livreurs/${id}`, {method: 'DELETE'});
+            loadLivreurs();
+            showNotification('Delivery agent deleted successfully!', 'success');
+        } catch (e) {
+            showNotification('Error: ' + e.message, 'error');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadRestaurants();
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.getElementById('menuToggle');
+
+            if (window.innerWidth <= 1024 &&
+                sidebar.classList.contains('active') &&
+                !sidebar.contains(e.target) &&
+                !menuToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+    });
+</script>
+</body>
+</html>
